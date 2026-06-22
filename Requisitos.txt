@@ -1,4 +1,4 @@
-! PROBADO SOLO EN UBUNTU
+! SOLO PARA UBUNTU
 
 ** En el sistema (Ubuntu) **
 sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0
@@ -9,16 +9,23 @@ sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0
 pip install ai-edge-litert==1.3.0 numpy
 
 ** Mantener la estructura de archivos **
-- main.py                    # Main application script
-- qliFunctions.py            # OS detection and Qualcomm Linux specific functions
-- googlenet_quantized.tflite # TFLite model file (required)
-- imagenet_labels.txt        # Label file (required)
-- MainWindowPic.jpg          # Default image
+¶
++-- main.py     # GUI
++-- googlenet_quantized.tflite 
++-- imagenet_labels.txt     
++-- MainWindowPic.jpg            
+¶
++-- inference/
+¶   +-- engine.py           # correr inferencia
+¶   +-- model.py            # manejo de modelos
+¶
++-- utils/
+¶   +-- preprocess.py
+¶   +-- postprocess.py
+¶   +-- labels.py
+¶
 
 Contar con im√°genes en la tarjeta para realizar inferencias
 
 ** Para ejecutar **
 python3 main.py
-
-GitHub
-https://github.com/qualcomm/dragonwing-iot-samples/tree/main/litert-pygui-classification
